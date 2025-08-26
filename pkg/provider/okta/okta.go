@@ -535,6 +535,8 @@ func (oc *Client) follow(ctx context.Context, req *http.Request, loginDetails *c
 		return "", errors.Wrap(err, "error following")
 	}
 	doc, err := goquery.NewDocumentFromReader(res.Body)
+	h, _ := doc.Html()
+	logger.WithField("response", h).Debug("szubersk")
 	if err != nil {
 		logger.Debug("FAILED TO BUILD DOC FROM RESP")
 		return "", errors.Wrap(err, "failed to build document from response")
