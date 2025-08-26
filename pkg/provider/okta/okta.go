@@ -439,6 +439,7 @@ func (oc *Client) primaryAuth(loginDetails *creds.LoginDetails) (string, string,
 
 	authStatus := gjson.Get(resp, "status").String()
 	oktaSessionToken := gjson.Get(resp, "sessionToken").String()
+	logger.WithField("status", authStatus).WithField("oktaSessionToken", oktaSessionToken).Debug("szubersk")
 
 	return authStatus, oktaSessionToken, resp, nil
 }
